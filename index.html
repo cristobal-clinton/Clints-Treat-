@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Clint's Treat · FUOYE rice & pasta plug</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #fff9f0;
+      color: #2e1b0e;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* warm nigerian street-food palette */
+    :root {
+      --jollof-orange: #e65c1e;
+      --pepper-red: #c92a0e;
+      --dodo-yellow: #f5b342;
+      --deep-brown: #4a2c1a;
+      --rice-white: #fef7e9;
+      --leaf-green: #2b7a4b;
+      --shadow-sm: 0 6px 14px rgba(230, 92, 30, 0.08);
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60%;
+      height: 4px;
+      background: var(--jollof-orange);
+      border-radius: 10px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .container {
+      padding: 0 18px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ----- sticky quick contact bar (bottom) ----- */
+    .quick-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #fff5e6;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 245, 230, 0.96);
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+      z-index: 999;
+      border-top: 2px solid var(--dodo-yellow);
+      flex-wrap: wrap;
+    }
+
+    .quick-bar a {
+      background: white;
+      padding: 10px 16px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s;
+      border: 1px solid #ffe0b3;
+      color: var(--deep-brown);
+      flex: 1 1 0;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .quick-bar a i {
+      font-size: 1.1rem;
+    }
+
+    .quick-bar .wa-btn {
+      background: #25d366;
+      color: white;
+      border-color: #1da856;
+    }
+    .quick-bar .call-btn {
+      background: var(--pepper-red);
+      color: white;
+      border-color: #a8210b;
+    }
+    .quick-bar .bulk-btn {
+      background: var(--deep-brown);
+      color: white;
+      border-color: #2e1b0e;
+    }
+
+    /* ----- hero section ----- */
+    .hero {
+      min-height: 75vh;
+      background: linear-gradient(0deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.2) 100%), 
+                  url('https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover no-repeat;
+      background-position: center 30%;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 40px;
+      border-radius: 0 0 40px 40px;
+      margin-bottom: 10px;
+      position: relative;
+      color: white;
+    }
+
+    .hero-content {
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .brand {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1;
+      text-shadow: 4px 4px 10px #1f130a;
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin: 10px 0 24px;
+      text-shadow: 2px 2px 6px #1f130a;
+      background: rgba(0,0,0,0.2);
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 40px;
+      backdrop-filter: blur(3px);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 16px 28px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      background: white;
+      color: var(--deep-brown);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-wa {
+      background: #25d366;
+      color: white;
+    }
+    .btn-call {
+      background: var(--pepper-red);
+      color: white;
+    }
+
+    .btn i {
+      font-size: 1.3rem;
+    }
+
+    /* ----- about ----- */
+    .about-card {
+      background: var(--rice-white);
+      padding: 24px 20px;
+      border-radius: 30px;
+      margin: 30px 0 20px;
+      box-shadow: var(--shadow-sm);
+      border-left: 10px solid var(--jollof-orange);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    /* ----- menu grid (food galleries) ----- */
+    .menu-category {
+      margin: 36px 0 20px;
+    }
+
+    .menu-category h3 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      color: var(--deep-brown);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      border: 1px solid #ffeacc;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 25px -8px rgba(230, 92, 30, 0.2);
+      border-color: var(--dodo-yellow);
+    }
+
+    .menu-card-img {
+      height: 140px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .menu-card-content {
+      padding: 16px 12px 18px;
+    }
+
+    .menu-card h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .menu-desc {
+      font-size: 0.85rem;
+      color: #5a3e2b;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--pepper-red);
+    }
+
+    .price small {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #7b5e48;
+    }
+
+    /* daily deals */
+    .deals-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .deal-item {
+      background: linear-gradient(145deg, #fff1df, #ffe6cc);
+      border-radius: 40px 20px 40px 20px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid #f7c27a;
+    }
+
+    .deal-icon {
+      font-size: 2.8rem;
+      color: var(--jollof-orange);
+    }
+
+    .deal-text h4 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    /* order section */
+    .order-section {
+      background: var(--deep-brown);
+      color: white;
+      border-radius: 48px 48px 24px 24px;
+      padding: 40px 24px;
+      margin: 40px 0 30px;
+      text-align: center;
+    }
+
+    .order-section h2 {
+      color: white;
+    }
+    .order-section h2:after {
+      background: var(--dodo-yellow);
+    }
+
+    .order-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .btn-large {
+      padding: 20px 18px;
+      font-size: 1.3rem;
+      justify-content: center;
+      background: white;
+      color: var(--deep-brown);
+    }
+
+    .btn-large.wa {
+      background: #25d366;
+      color: white;
+    }
+
+    /* why choose us */
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 30px 0;
+    }
+
+    .perk {
+      background: #fff5e9;
+      border-radius: 24px;
+      padding: 22px 12px;
+      text-align: center;
+      font-weight: 600;
+      border-bottom: 5px solid var(--jollof-orange);
+    }
+
+    .perk i {
+      font-size: 2.2rem;
+      color: var(--pepper-red);
+      margin-bottom: 12px;
+    }
+
+    /* location & footer */
+    .location-badge {
+      background: #fbead2;
+      border-radius: 60px;
+      padding: 16px 24px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    footer {
+      background: #24180e;
+      color: #f3deca;
+      padding: 40px 20px 100px; /* extra bottom for sticky bar */
+      border-radius: 40px 40px 0 0;
+      margin-top: 30px;
+    }
+
+    .footer-brand {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--dodo-yellow);
+    }
+
+    .footer-contact i {
+      margin-right: 10px;
+      color: var(--jollof-orange);
+    }
+
+    .social-icons a {
+      color: #f3deca;
+      font-size: 1.8rem;
+      margin-right: 20px;
+    }
+
+    /* spacing */
+    .mb-1 { margin-bottom: 8px; }
+    .mt-2 { margin-top: 20px; }
+
+    /* image fallback - actual authentic nigerian images used via unsplash/pexels + wikimedia */
+    .bg-jollof { background-image: url('https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=600'); }
+    /* note: images chosen to reflect nigerian dishes — smoky jollof, fried rice, dodo etc */
+  </style>
+</head>
+<body>
+
+<!-- HERO SECTION with large jollof background -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="brand">Clint’s Treat</div>
+    <div class="tagline">Fresh, Tasty Rice Meals for FUOYE Students</div>
+    <div class="hero-buttons">
+      <a href="https://wa.me/2348158100528" class="btn btn-wa" target="_blank"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+      <a href="tel:+2348158100528" class="btn btn-call"><i class="fas fa-phone-alt"></i> Call Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY QUICK CONTACT BAR (bottom fixed) -->
+<div class="quick-bar">
+  <a href="https://wa.me/2348158100528" class="wa-btn" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  <a href="tel:+2348158100528" class="call-btn"><i class="fas fa-phone-alt"></i> 08158100528</a>
+  <a href="mailto:cristobalclinton30@gmail.com?subject=Bulk%20%2F%20Pre-order" class="bulk-btn"><i class="fas fa-envelope"></i> Bulk/Pre-order</a>
+</div>
+
+<main class="container">
+
+  <!-- ABOUT SECTION -->
+  <div class="about-card">
+    <i class="fas fa-utensils" style="color: #e65c1e; margin-right: 12px;"></i> 
+    Clint’s Treat delivers affordable, delicious rice meals to students in FUOYE. Fast, fresh, and satisfying.
+  </div>
+
+  <!-- MENU: RICE SPECIALS -->
+  <div class="menu-category">
+    <h3><i class="fas fa-fire" style="color: #c92a0e;"></i> 🍚 Rice Specials</h3>
+    <div class="menu-grid">
+      <!-- Jollof Rice + Chicken -->
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Jollof Rice + Chicken</h4>
+          <div class="menu-desc">Smoky party jollof, rich pepper & oil, grilled chicken</div>
+          <div class="price">₦1,800 <small>plate</small></div>
+        </div>
+      </div>
+      <!-- Jollof Rice + Beef -->
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/2313686/pexels-photo-2313686.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Jollof Rice + Beef</h4>
+          <div class="menu-desc">Spiced jollof with tender beef chunks, fried onions</div>
+          <div class="price">₦1,700</div>
+        </div>
+      </div>
+      <!-- Fried Rice + Chicken -->
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/3926123/pexels-photo-3926123.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Fried Rice + Chicken</h4>
+          <div class="menu-desc">Veggie fried rice with liver, sweet corn & grilled chicken</div>
+          <div class="price">₦2,000</div>
+        </div>
+      </div>
+      <!-- Coconut Rice -->
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/6740517/pexels-photo-6740517.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Coconut Rice</h4>
+          <div class="menu-desc">Aromatic coconut rice with peppers & shredded chicken</div>
+          <div class="price">₦1,900</div>
+        </div>
+      </div>
+      <!-- White Rice + Stew + Protein -->
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/12737656/pexels-photo-12737656.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>White Rice & Stew</h4>
+          <div class="menu-desc">Fluffy white rice, obe ata, assorted meat & beef</div>
+          <div class="price">₦1,600+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMBOS -->
+  <div class="menu-category">
+    <h3><i class="fas fa-star" style="color: #f5b342;"></i> 🍲 Combos</h3>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Jollof + Fried Rice</h4>
+          <div class="menu-desc">Half jollof, half fried rice + plantain + chicken</div>
+          <div class="price">₦2,300</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/4613822/pexels-photo-4613822.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Rice + Plantain + Chicken</h4>
+          <div class="menu-desc">Jollof or white rice, ripe dodo, grilled chicken</div>
+          <div class="price">₦2,200</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/4518843/pexels-photo-4518843.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Rice + Egg Sauce</h4>
+          <div class="menu-desc">Steaming rice with scrambled egg sauce & veggies</div>
+          <div class="price">₦1,500</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASTA CORNER -->
+  <div class="menu-category">
+    <h3><i class="fas fa-egg" style="color: #b5651e;"></i> 🍝 Pasta Corner</h3>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Spaghetti Jollof</h4>
+          <div class="menu-desc">Naija-style jollof spaghetti, smoky & spicy</div>
+          <div class="price">₦1,500</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/725991/pexels-photo-725991.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Stir-fried Spaghetti</h4>
+          <div class="menu-desc">Veggie-packed stir-fry with sausage bits</div>
+          <div class="price">₦1,600</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Spaghetti + Chicken</h4>
+          <div class="menu-desc">Spaghetti with stew or jollof base + grilled chicken</div>
+          <div class="price">₦1,900</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD-ONS & DRINKS (grid combined) -->
+  <div class="menu-category">
+    <h3>🍗 Add-ons & 🥤 Drinks</h3>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/60616/fried-chicken-chicken-fried-crunchy-60616.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Grilled Chicken</h4>
+          <div class="menu-desc">Succulent, spiced quarter chicken</div>
+          <div class="price">₦1,200</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/410648/pexels-photo-410648.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Beef / Turkey</h4>
+          <div class="menu-desc">Well-seasoned beef or turkey piece</div>
+          <div class="price">₦800</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Fried Egg</h4>
+          <div class="menu-desc">Perfectly fried egg, runny yolk</div>
+          <div class="price">₦300</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/50593/coca-cola-cold-drink-soft-drink-50593.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Soft Drinks</h4>
+          <div class="menu-desc">Coke, Fanta, Sprite, Pepsi</div>
+          <div class="price">₦400</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image: url('https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+        <div class="menu-card-content">
+          <h4>Water</h4>
+          <div class="menu-desc">Chilled bottled water</div>
+          <div class="price">₦200</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAILY DEALS / STUDENT OFFERS -->
+  <h2 style="margin-top: 30px;">🎓 Student Offers</h2>
+  <div class="deals-grid">
+    <div class="deal-item">
+      <div class="deal-icon"><i class="fas fa-calendar-alt"></i></div>
+      <div class="deal-text">
+        <h4>Jollof Mondays</h4>
+        <p>Jollof + chicken + drink = ₦1,999 (save ₦400)</p>
+      </div>
+    </div>
+    <div class="deal-item">
+      <div class="deal-icon"><i class="fas fa-glass-cheers"></i></div>
+      <div class="deal-text">
+        <h4>Combo Fridays</h4>
+        <p>Jollof & Fried Rice combo + 2 proteins = ₦2,800</p>
+      </div>
+    </div>
+    <div class="deal-item">
+      <div class="deal-icon"><i class="fas fa-users"></i></div>
+      <div class="deal-text">
+        <h4>Roommate Bundle</h4>
+        <p>3 plates of any rice + 3 drinks = ₦4,500</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY CHOOSE US -->
+  <h2>Why Clint's Treat?</h2>
+  <div class="perks">
+    <div class="perk"><i class="fas fa-coins"></i> Affordable for students</div>
+    <div class="perk"><i class="fas fa-tachometer-alt"></i> Fast service</div>
+    <div class="perk"><i class="fas fa-utensil-spoon"></i> Freshly cooked meals</div>
+    <div class="perk"><i class="fas fa-weight-hanging"></i> Generous portions</div>
+  </div>
+
+  <!-- ORDER SECTION (STRONG CTA) -->
+  <div class="order-section">
+    <h2 style="color:white;">🍛 Order Now</h2>
+    <p style="font-size:1.2rem; margin-bottom: 20px;">Hungry? Tap below — your rice is ready!</p>
+    <div class="order-buttons">
+      <a href="https://wa.me/2348158100528" class="btn-large wa" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp (fastest)</a>
+      <a href="tel:+2348158100528" class="btn-large"><i class="fas fa-phone-alt"></i> Call 08158100528</a>
+      <a href="mailto:cristobalclinton30@gmail.com?subject=Bulk%20Order%20/%20Pre-order" class="btn-large" style="background:#f5b342; color:#2e1b0e;"><i class="fas fa-box"></i> Bulk / Pre-order Email</a>
+    </div>
+  </div>
+
+  <!-- LOCATION -->
+  <div class="location-badge">
+    <i class="fas fa-map-pin" style="color:#c92a0e; font-size:2rem;"></i> 
+    <span>Serving FUOYE and surrounding areas · Oye-Ekiti</span>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container" style="max-width:600px;">
+    <div class="footer-brand">Clint’s Treat</div>
+    <p style="margin: 16px 0; opacity:0.9;"><i class="fas fa-phone-alt"></i> 08158100528  ·  <i class="fas fa-envelope"></i> cristobalclinton30@gmail.com</p>
+    <div style="margin: 20px 0;">
+      <a href="https://wa.me/2348158100528" style="background:#25d366; color:white; padding:14px 24px; border-radius: 40px; text-decoration:none; font-weight:700;"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+    </div>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+    </div>
+    <p style="margin-top: 30px; font-size:0.8rem;">© 2025 Clint's Treat — FUOYE's favourite rice plug</p>
+  </div>
+</footer>
+
+<!-- subtle hover & interactivity already in CSS, plus all images are rich, warm tones -->
+</body>
+  </html>
